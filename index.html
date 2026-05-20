@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MindLap ADHD Test</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css"/>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f7f4ff;
+      margin:0;
+      padding:20px;
+      color:#111;
+    }
+
+    .container{
+      max-width:820px;
+      margin:auto;
+      background:white;
+      padding:25px;
+      border-radius:25px;
+      box-shadow:0 10px 35px rgba(0,0,0,0.08);
+    }
+
+    .logo{
+      text-align:center;
+      font-size:44px;
+      font-weight:900;
+      margin-bottom:10px;
+      letter-spacing:-2px;
+      line-height:1;
+    }
+
+    .logo .mind{
+      color:#111;
+    }
+
+    .logo .lap{
+      color:#8b5cf6;
+    }
+
+    h1{
+      text-align:center;
+      color:#6d28d9;
+      margin:0 0 12px;
+      font-size:32px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:#666;
+      margin-bottom:26px;
+      line-height:1.6;
+      font-size:15px;
+    }
+
+    .field{
+      margin-bottom:18px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+      color:#4c1d95;
+    }
+
+    input,
+    select{
+      width:100%;
+      padding:14px;
+      border-radius:12px;
+      border:1px solid #d8c6ff;
+      font-size:15px;
+      box-sizing:border-box;
+      background:#fff;
+    }
+
+    .question{
+      background:#faf7ff;
+      padding:18px;
+      border-radius:18px;
+      margin-bottom:15px;
+      border:1px solid #e9ddff;
+    }
+
+    .question p{
+      margin-top:0;
+      font-weight:bold;
+      line-height:1.5;
+      margin-bottom:12px;
+    }
+
+    button{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:15px;
+      background:#7c3aed;
+      color:white;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      margin-top:10px;
+    }
+
+    button:hover{
+      background:#6d28d9;
+    }
+
+    .result{
+      display:none;
+      margin-top:25px;
+      background:#faf5ff;
+      padding:25px;
+      border-radius:20px;
+      border:1px solid #e9d5ff;
+    }
+
+    .result h2{
+      color:#6d28d9;
+      margin-top:0;
+      line-height:1.4;
+    }
+
+    .whatsapp-btn{
+      background:#25D366;
+      margin-top:15px;
+    }
+
+    .whatsapp-btn:hover{
+      background:#1ebe5d;
+    }
+
+    .notice{
+      margin-top:25px;
+      font-size:14px;
+      color:#666;
+      line-height:1.6;
+      background:#faf7ff;
+      padding:15px;
+      border-radius:15px;
+    }
+
+    .iti{
+      width:100%;
+    }
+
+    @media(max-width:768px){
+      .container{
+        padding:18px;
+      }
+
+      .logo{
+        font-size:34px;
+      }
+
+      h1{
+        font-size:26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="logo">
+      <span class="mind">Mind</span><span class="lap">Lap</span>
+    </div>
+
+    <h1>ADHD Self-Awareness Test</h1>
+
+    <div class="subtitle">
+      A simple attention and focus self-awareness screening tool.<br>
+      Answer based on your day-to-day experiences.
+    </div>
+
+    <div class="field">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" placeholder="Enter full name">
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone Number</label>
+      <input id="phone" type="tel" placeholder="Enter phone number" />
+    </div>
+
+    <div class="field">
+      <label for="age">Age</label>
+      <input type="number" id="age" placeholder="Enter age">
+    </div>
+
+    <form id="testForm"></form>
+
+    <button type="button" onclick="submitTest()">Submit Test</button>
+
+    <div class="result" id="resultBox">
+      <h2 id="scoreText"></h2>
+      <h3 id="resultTitle"></h3>
+      <p id="resultDesc"></p>
+
+      <button type="button" class="whatsapp-btn" onclick="openWhatsApp()">
+        Connect with us
+      </button>
+    </div>
+
+    <div class="notice">
+      This test is for self-awareness purposes only and not a medical diagnosis.
+      If attention or focus difficulties are affecting your daily life, consider speaking with a qualified mental health professional.
+    </div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js"></script>
+
+  <script>
+    const questions = [
+      "Do you find it difficult to stay focused on tasks for long periods?",
+      "Do you often get distracted easily by surrounding things?",
+      "Do you frequently forget small daily responsibilities?",
+      "Do you struggle to complete tasks you start?",
+      "Do you often feel mentally restless or overactive?",
+      "Do you interrupt people unintentionally during conversations?",
+      "Do you find it hard to stay organized consistently?",
+      "Do you delay important work even when you know it matters?",
+      "Do you frequently lose personal items like keys or phones?",
+      "Do you find yourself overthinking multiple things at once?",
+      "Do you struggle with time management regularly?",
+      "Do you feel impatient in slow situations?",
+      "Do you often switch quickly between tasks or ideas?",
+      "Do you feel mentally exhausted from constant thoughts?",
+      "Do these focus or attention difficulties affect your daily functioning?"
+    ];
+
+    const form = document.getElementById("testForm");
+
+    questions.forEach((q, index) => {
+      const div = document.createElement("div");
+      div.className = "question";
+
+      div.innerHTML = `
+        <p>${index + 1}. ${q}</p>
+
+        <select id="q${index + 1}">
+          <option value="">Select answer</option>
+          <option value="0">Never</option>
+          <option value="1">Sometimes</option>
+          <option value="2">Often</option>
+          <option value="3">Almost every day</option>
+        </select>
+      `;
+
+      form.appendChild(div);
+    });
+
+    const phoneInput = document.querySelector("#phone");
+
+    const iti = window.intlTelInput(phoneInput, {
+      initialCountry: "in",
+      separateDialCode: true,
+      preferredCountries: ["in", "ae", "qa", "sa", "kw", "us", "gb"],
+      utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js"
+    });
+
+    let whatsappMessage =
+    "Hello, I completed the MindLap ADHD Self-Awareness Test and would like to connect with your team.";
+
+    async function submitTest() {
+
+      const fullname = document.getElementById("fullname").value.trim();
+      const age = document.getElementById("age").value.trim();
+      const phone = iti.getNumber();
+
+      if (!fullname || !phone || !age) {
+        alert("Please fill full name, phone number, and age.");
+        return;
+      }
+
+      let total = 0;
+
+      for (let i = 1; i <= 15; i++) {
+
+        const val = document.getElementById(`q${i}`).value;
+
+        if (val === "") {
+          alert("Please answer all questions.");
+          return;
+        }
+
+        total += Number(val);
+      }
+
+      let title = "";
+      let desc = "";
+
+      if (total <= 10) {
+        title = "Mild Attention Difficulties";
+        desc = "You may occasionally experience focus or attention-related challenges.";
+      }
+      else if (total <= 20) {
+        title = "Moderate ADHD Traits";
+        desc = "You may be showing noticeable attention and focus-related difficulties.";
+      }
+      else if (total <= 30) {
+        title = "High Attention Dysregulation";
+        desc = "Your concentration and attention difficulties may be affecting daily functioning.";
+      }
+      else {
+        title = "Severe ADHD Symptoms";
+        desc = "Your attention and focus difficulties may strongly impact your routine and productivity. Professional support could be beneficial.";
+      }
+
+      document.getElementById("scoreText").innerText =
+      `Hey ${fullname}, your score is ${total}/45`;
+
+      document.getElementById("resultTitle").innerText = title;
+
+      document.getElementById("resultDesc").innerText = desc;
+
+      document.getElementById("resultBox").style.display = "block";
+
+      await fetch("https://script.google.com/macros/s/AKfycbwaBe654YljcA92cJtsFrhrZzj9U9wnJROzP8F0qzkGYvz9hyGj9ZTjSIfOXrsGVpje/exec", {
+
+        method: "POST",
+        mode: "no-cors",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          timestamp: new Date().toISOString(),
+          fullname,
+          phone,
+          age,
+          score: total,
+          result: title,
+
+          answers: Array.from(
+            { length: 15 },
+            (_, i) => document.getElementById(`q${i + 1}`).value
+          ),
+
+          type: "ADHD Test"
+        })
+      });
+
+      document.getElementById("resultBox")
+      .scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openWhatsApp() {
+
+      const url =
+      `https://wa.me/918590991552?text=${encodeURIComponent(whatsappMessage)}`;
+
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
